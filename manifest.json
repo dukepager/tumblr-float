@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Tumblr Float",
+  "version": "1.0",
+  "description": "Floating Tumblr feed you can scroll while watching Netflix",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.tumblr.com/*"],
+  "action": {},
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

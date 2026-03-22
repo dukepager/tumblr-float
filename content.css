@@ -1,0 +1,189 @@
+#tumblr-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 380px;
+  height: 560px;
+  z-index: 2147483647;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  transition: height 0.2s ease;
+}
+
+#tumblr-float.minimized {
+  height: 42px;
+}
+
+#tumblr-float-bar {
+  height: 42px;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  cursor: grab;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  user-select: none;
+}
+
+#tumblr-float-bar:active { cursor: grabbing; }
+
+#tumblr-float-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#tumblr-float-title .dot {
+  width: 8px; height: 8px;
+  background: #00b8ff;
+  border-radius: 50%;
+}
+
+#tumblr-float-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.tf-btn {
+  width: 22px; height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.tf-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.tf-btn.close:hover { background: rgba(255,59,48,0.7); color: #fff; }
+
+#tumblr-float-search {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #111;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  flex-shrink: 0;
+}
+
+#tumblr-float-search input {
+  flex: 1;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 11px;
+  padding: 5px 9px;
+  outline: none;
+  font-family: inherit;
+}
+#tumblr-float-search input:focus { border-color: #00b8ff; }
+#tumblr-float-search input::placeholder { color: rgba(255,255,255,0.25); }
+
+#tumblr-float-search button {
+  background: #00b8ff;
+  border: none;
+  border-radius: 7px;
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+#tumblr-float-search button:hover { background: #33c8ff; }
+
+#tumblr-float-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#tumblr-float-feed::-webkit-scrollbar { width: 3px; }
+#tumblr-float-feed::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.tf-post {
+  background: #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.tf-post img {
+  width: 100%;
+  display: block;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+.tf-post-body {
+  padding: 10px 12px;
+}
+
+.tf-post-blog {
+  font-size: 10px;
+  font-weight: 600;
+  color: #00b8ff;
+  margin-bottom: 4px;
+}
+
+.tf-post-text {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+  max-height: 80px;
+  overflow: hidden;
+}
+
+.tf-post-tags {
+  margin-top: 6px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-load-more {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  padding: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+  margin-top: 4px;
+}
+.tf-load-more:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+.tf-spinner {
+  text-align: center;
+  color: rgba(255,255,255,0.2);
+  font-size: 11px;
+  padding: 20px;
+}
+
+#tumblr-float.minimized #tumblr-float-search,
+#tumblr-float.minimized #tumblr-float-feed {
+  display: none;
+}
